@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Result - Symptom Triager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .result-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .condition {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .symptoms-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .symptoms-title {
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .symptoms-list {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        .disclaimer {
+            background: #fff3cd;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .emergency-notice {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Assessment Result</h1>
+        </div>
+        
+        <div class="result-card">
+            <div class="result-title">Suggested Condition:</div>
+            <div class="condition" th:text="${suggestedCondition}">Common Cold</div>
+        </div>
+        
+        <div th:if="${conditionDescription}" class="symptoms-section">
+            <div class="symptoms-title">📋 Condition Description:</div>
+            <div class="symptoms-list" th:text="${conditionDescription}">Description of the condition</div>
+        </div>
+        
+        <div class="symptoms-section">
+            <div class="symptoms-title">👤 User Information:</div>
+            <div class="symptoms-list">
+                <strong>Name:</strong> <span th:text="${name}">John Doe</span><br>
+                <strong>User ID:</strong> <span th:text="${userId}">1</span>
+            </div>
+        </div>
+        
+        <div class="symptoms-section">
+            <div class="symptoms-title">📝 Reported Symptoms:</div>
+            <div class="symptoms-list" th:text="${symptoms}">fever, cough, headache</div>
+        </div>
+        
+        <div class="disclaimer">
+            <strong>⚠️ Important Disclaimer:</strong><br>
+            This is a basic triage system for educational purposes only. Always consult with a qualified healthcare professional for proper medical diagnosis and treatment. If you're experiencing severe symptoms or a medical emergency, seek immediate medical attention.
+        </div>
+        
+        <div th:if="${suggestedCondition != null and (suggestedCondition.toLowerCase().contains('urgent') or suggestedCondition.toLowerCase().contains('emergency') or suggestedCondition.toLowerCase().contains('chest pain'))}" class="emergency-notice">
+            <strong>🚨 URGENT:</strong> Based on your symptoms, you should seek immediate medical attention. Please contact emergency services or visit the nearest emergency room.
+        </div>
+        
+        <div class="actions">
+            <a href="/submit" class="btn btn-primary">🔄 New Assessment</a>
+            <a href="/" class="btn btn-secondary">🏠 Home</a>
+        </div>
+    </div>
+</body>
+</html>
